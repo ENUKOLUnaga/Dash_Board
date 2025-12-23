@@ -1,0 +1,70 @@
+:root {
+  --primary-color: #4f46e5;
+  --hover-color: #eef2ff;
+}
+
+body { background: #f8fafc; }
+
+.navbar { background: var(--primary-color) !important; }
+
+/* Sidebar */
+.sidebar {
+  background: #fff;
+  min-height: 100vh;
+  border-right: 1px solid #e5e7eb;
+}
+
+.sidebar .nav-link {
+  color: #111827;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+.sidebar .nav-link.active {
+  background: var(--primary-color);
+  color: #fff;
+}
+
+/* Dashboard */
+.dashboard-card {
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: 0.2s;
+}
+
+/* Status badges */
+.status-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+}
+
+.pending { background: #facc15; }
+.shipped { background: #22c55e; color: #fff; }
+.cancelled { background: #ef4444; color: #fff; }
+
+/* Dark mode */
+body.dark-mode {
+  background: #0f172a;
+  color: #e5e7eb;
+}
+
+body.dark-mode .navbar,
+body.dark-mode .sidebar,
+body.dark-mode .card {
+  background: #020617 !important;
+  color: #e5e7eb;
+}
+
+/* Mobile sidebar */
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    left: -100%;
+    top: 56px;
+    width: 220px;
+    transition: 0.3s;
+    z-index: 1000;
+  }
+  .sidebar.show { left: 0; }
+}
